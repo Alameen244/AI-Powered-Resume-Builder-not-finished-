@@ -1,4 +1,4 @@
-# AI-Powered Resume Builder & Generator 
+# AI-Powered Resume Builder & Generator
 
 >  full-stack AI Resume Generator built with **React 19**, **Three.js**, **GSAP**, **Core PHP 8.2 MVC (no frameworks)**, **MySQL (MariaDB)**, and the **Google Gemini API**. Features an interactive 3D landing page, modular multi-step resume builder, AI-driven professional enhancement, real-time A4 document previewing, client-side vector-grade PDF export, and a zero-PII privacy-preserving metadata history system.
 
@@ -81,13 +81,13 @@ flowchart TD
     GeminiAPI -->|Structured JSON| GeminiSvc
     GeminiSvc --> AICtrl
     AICtrl -->|Polished Resume JSON| Builder
-    
+
     Preview -->|Download PDF| PDF
     PDF -->|Generate Blob & Save| BrowserDownload[A4 PDF File]
     PDF -->|Log Metadata (Zero PII)| ResumeCtrl
     ResumeCtrl --> ResumeModel
     ResumeModel -->|INSERT file_name, file_size, template| MySQL
-    
+
     History -->|Fetch Past Exports| ResumeCtrl
     ResumeCtrl -->|SELECT id, file_name, timestamp| ResumeModel
     ResumeModel --> MySQL
@@ -110,11 +110,11 @@ sequenceDiagram
     Gemini-->>PHP: Returns polished resume with quantified impact
     PHP-->>React: Standardized JSON { success: true, data: { ... } }
     React->>User: Updates form fields & Live Preview instantly
-    
+
     User->>React: Selects template (Modern / Technical / Executive) & clicks "Download PDF"
     React->>React: html2pdf.js renders A4 canvas (2x DPI, page breaks)
     React->>User: Initiates browser download (e.g. John_Doe_Resume.pdf)
-    
+
     React->>PHP: POST /api/resumes { file_name, file_size, template_name }
     PHP->>MySQL: INSERT INTO generated_resumes (file_name, file_size, template_name)
     MySQL-->>PHP: Created record (id, timestamp)
@@ -415,7 +415,7 @@ Client-side PDF generation is handled by `client/src/utils/pdfExport.js` using `
 - **Canvas Resolution:** `scale: 2` with `useCORS: true` for crisp, 300 DPI-equivalent vector text without blurry canvas downsampling.
 - **Page Break Algorithm:** Automated CSS break-avoidance:
   ```css
-  .resume-section-item, 
+  .resume-section-item,
   .resume-section-title {
       page-break-inside: avoid !important;
       break-inside: avoid !important;
@@ -484,4 +484,4 @@ This project was developed for educational and academic submission purposes. Lic
 # AI-Powered-Resume-Builder-not-finished-
 
 live demo :
-https://alameen244.github.io/AI-Powered-Resume-Builder-not-finished-/
+https://myresumeiscooked.vercel.app/
