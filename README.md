@@ -3,7 +3,7 @@
 >  full-stack AI Resume Generator built with **React 19**, **Three.js**, **GSAP**, **Core PHP 8.2 MVC (no frameworks)**, **MySQL (MariaDB)**, and the **Google Gemini API**. Features an interactive 3D landing page, modular multi-step resume builder, AI-driven professional enhancement, real-time A4 document previewing, client-side vector-grade PDF export, and a zero-PII privacy-preserving metadata history system.
 
 ---
-
+live : https://myresumeiscooked.vercel.app/
 ## Table of Contents
 1. [Project Overview](#project-overview)
 2. [Architecture & System Design](#architecture--system-design)
