@@ -19,13 +19,14 @@ export function ProductVisual({ type = 'draft', label }) {
   const visual = visuals[type] ?? visuals.draft
 
   return (
-    <div className="product-visual" aria-label={label}>
+    <div className="product-visual" aria-label={label} style={{ '--visual-accent': visual.accent }}>
       <div className="product-visual__toolbar">
         <span>ResumeOS</span>
         <strong>{visual.score}</strong>
       </div>
       <div className="product-visual__body">
         <div className="product-visual__paper">
+          <div className="product-visual__scan" aria-hidden="true" />
           <i style={{ background: visual.accent }} />
           <h4><span className="heading-glass-text">{visual.title}</span></h4>
           <p>{visual.role}</p>

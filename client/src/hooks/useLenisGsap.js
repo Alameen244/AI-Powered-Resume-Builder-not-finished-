@@ -13,12 +13,11 @@ export function useLenisGsap(disabled = false) {
     }
 
     const lenis = new Lenis({
-      duration: 1.08,
-      easing: (t) => Math.min(1, 1.001 - 2 ** (-10 * t)),
+      lerp: 0.085,
       smoothWheel: true,
       smoothTouch: false,
-      wheelMultiplier: 0.9,
-      touchMultiplier: 1.4,
+      wheelMultiplier: 0.92,
+      touchMultiplier: 1.35,
     })
 
     const update = (time) => {
@@ -40,7 +39,7 @@ export function useLenisGsap(disabled = false) {
       if (!element) return
 
       event.preventDefault()
-      lenis.scrollTo(element, { offset: -24, duration: 1.2 })
+      lenis.scrollTo(element, { offset: -24, duration: 1.25 })
       window.history.replaceState(null, '', target)
     }
 

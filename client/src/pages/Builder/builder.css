@@ -5,9 +5,10 @@
 
 .builder-shell {
   min-height: 100dvh;
+  width: 100%;
   position: relative;
   z-index: 10;
-  padding: 1.25rem 1.5rem 5rem;
+  padding: clamp(0.75rem, 2vw, 1.25rem) clamp(0.75rem, 3vw, 1.5rem) 5rem;
   max-width: 1200px;
   margin: 0 auto;
 }
@@ -17,8 +18,9 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 0.85rem 1rem;
   margin-bottom: 2rem;
-  padding: 0.85rem 1.75rem;
+  padding: 0.85rem 1.5rem;
   background: var(--panel-bg);
   border: 1px solid var(--panel-line);
   border-radius: 999px;
@@ -34,6 +36,7 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
+  min-width: 0;
 }
 
 .builder-header__title {
@@ -42,6 +45,7 @@
   font-weight: 600;
   color: var(--text-strong);
   letter-spacing: 0.02em;
+  white-space: nowrap;
 }
 
 .builder-header__badge {
@@ -54,17 +58,37 @@
   color: var(--accent);
   border: 1px solid rgba(200, 164, 93, 0.28);
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .builder-header__actions {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  min-width: 0;
 }
 
-.left-header{
+.builder-mode-switch {
+  display: inline-flex;
+  gap: 0.3rem;
+  background: rgba(0, 0, 0, 0.25);
+  padding: 0.25rem;
+  border-radius: 999px;
+  max-width: 100%;
+}
+
+.builder-mode-btn {
+  padding: 0.45rem 0.95rem;
+  font-size: 0.8rem;
+}
+
+.left-header {
   display: flex;
-  gap: 2rem;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  min-width: 0;
 }
 
 .builder-btn {
@@ -72,6 +96,7 @@
   font-size: 0.85rem;
   font-weight: 500;
   padding: 0.55rem 1.25rem;
+  min-height: 40px;
   border-radius: 999px;
   cursor: pointer;
   border: 1px solid var(--panel-line);
@@ -80,7 +105,9 @@
   transition: all 0.3s cubic-bezier(0.32, 0.72, 0, 1);
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  justify-content: center;
+  gap: 0.45rem;
+  white-space: nowrap;
   text-decoration: none;
 }
 
@@ -152,7 +179,7 @@
 
 .template-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
   gap: 1rem;
 }
 
@@ -297,18 +324,19 @@
 /* Form Grid & Input Fields */
 .input-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.25rem;
 }
 
 .input-grid--3 {
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .input-field {
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
+  min-width: 0;
 }
 
 .input-field--full {
@@ -321,6 +349,7 @@
   color: var(--text-strong);
   display: flex;
   justify-content: space-between;
+  gap: 0.5rem;
 }
 
 .input-label .required {
@@ -328,6 +357,9 @@
 }
 
 .input-control {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
   font-family: 'Geist', sans-serif;
   font-size: 0.92rem;
   padding: 0.8rem 1rem;
@@ -381,6 +413,8 @@ textarea.input-control {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
   margin-bottom: 1.25rem;
 }
 
@@ -391,7 +425,10 @@ textarea.input-control {
   color: var(--text-strong);
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.5rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .dynamic-item__number {
@@ -443,6 +480,77 @@ textarea.input-control {
   background: rgba(200, 164, 93, 0.05);
 }
 
+/* AI Enhancement & Readiness Panels (Step 5) */
+.ai-enhance-box {
+  margin-top: 2rem;
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border-radius: 1.25rem;
+  background: rgba(200, 164, 93, 0.06);
+  border: 1px solid rgba(200, 164, 93, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ai-enhance-box__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.ai-enhance-box__copy {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.ai-enhance-box__copy h3 {
+  font-family: 'Clash Display', sans-serif;
+  margin: 0 0 0.35rem;
+  font-size: clamp(1.1rem, 2.2vw, 1.3rem);
+  color: var(--text-strong);
+}
+
+.ai-enhance-box__copy p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.ai-enhance-box__cta {
+  font-size: 0.95rem;
+  padding: 0.75rem 1.75rem;
+}
+
+.readiness-card {
+  margin-top: 1.75rem;
+  padding: clamp(1rem, 2.5vw, 1.25rem) clamp(1rem, 3vw, 1.5rem);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--panel-line);
+}
+
+.readiness-card h4 {
+  font-family: 'Clash Display', sans-serif;
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+}
+
+.readiness-card__status {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin: 0 0 0.75rem;
+}
+
+.readiness-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  gap: 0.65rem 1.25rem;
+  font-size: 0.84rem;
+}
+
 /* Form Action Footer Bar */
 .form-footer {
   display: flex;
@@ -454,6 +562,14 @@ textarea.input-control {
   border: 1px solid var(--panel-line);
   border-radius: 999px;
   backdrop-filter: blur(20px);
+}
+
+.form-footer__left,
+.form-footer__right {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: center;
 }
 
 .form-errors-summary {
@@ -472,37 +588,151 @@ textarea.input-control {
 }
 
 /* Responsive Overrides */
-@media (max-width: 768px) {
-  .builder-shell {
-    padding: 0.85rem 1rem 3rem;
-  }
-
+@media (max-width: 1120px) {
   .builder-header {
-    border-radius: 1.5rem;
-    padding: 0.85rem 1.25rem;
+    border-radius: 1.35rem;
+    padding: 0.85rem 1.15rem;
     flex-direction: column;
+    align-items: stretch;
     gap: 0.75rem;
-    top: 0.5rem;
+    top: 0.65rem;
   }
 
-  .form-card-inner {
-    padding: 1.5rem 1rem;
+  .builder-header__brand {
+    justify-content: flex-start;
   }
 
-  .input-grid,
+  .builder-header__actions {
+    justify-content: space-between;
+    width: 100%;
+  }
+}
+
+@media (max-width: 900px) {
+  .builder-tabs {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    justify-content: center;
+  }
+
+  .builder-tab {
+    min-height: 42px;
+    padding: 0.55rem 1rem;
+    font-size: 0.82rem;
+  }
+
   .input-grid--3 {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .form-footer {
     border-radius: 1.5rem;
-    flex-direction: column;
-    gap: 1rem;
+    padding: 1.1rem 1.25rem;
   }
 
   .form-footer__left,
   .form-footer__right {
     width: 100%;
     justify-content: center;
+  }
+}
+
+@media (max-width: 599px) {
+  .builder-shell {
+    padding: 0.75rem 0.75rem 3.5rem;
+  }
+
+  .builder-header {
+    padding: 0.75rem 0.85rem;
+    margin-bottom: 1.5rem;
+    top: 0.5rem;
+  }
+
+  .left-header {
+    gap: 0.35rem 0.65rem;
+  }
+
+  .builder-header__title {
+    font-size: 1.02rem;
+  }
+
+  .builder-header__badge {
+    font-size: 0.65rem;
+    padding: 0.2rem 0.5rem;
+  }
+
+  .builder-header__actions {
+    justify-content: center;
+    gap: 0.45rem;
+  }
+
+  .builder-mode-switch {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .builder-mode-btn {
+    flex: 1 1 0;
+    padding: 0.45rem 0.65rem;
+    font-size: 0.78rem;
+  }
+
+  .builder-btn {
+    padding: 0.5rem 0.9rem;
+    font-size: 0.8rem;
+    min-height: 42px;
+  }
+
+  .builder-back-btn {
+    min-width: 42px;
+    padding: 0.45rem 0.75rem;
+  }
+
+  .builder-tabs {
+    gap: 0.4rem;
+    margin-bottom: 1.35rem;
+  }
+
+  .builder-tab {
+    flex: 1 1 calc(50% - 0.4rem);
+    text-align: center;
+    font-size: 0.78rem;
+    padding: 0.55rem 0.65rem;
+  }
+
+  .form-card-outer {
+    border-radius: 1.35rem;
+    padding: 0.35rem;
+  }
+
+  .form-card-inner {
+    border-radius: 1.05rem;
+    padding: 1.25rem 0.95rem;
+  }
+
+  .input-grid,
+  .input-grid--3 {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .input-control {
+    font-size: 1rem;
+    min-height: 44px;
+    padding: 0.75rem 0.9rem;
+  }
+
+  .dynamic-item {
+    padding: 1rem 0.85rem;
+    border-radius: 1rem;
+  }
+
+  .ai-enhance-box__cta {
+    width: 100%;
+  }
+
+  .form-footer__left .builder-btn,
+  .form-footer__right .builder-btn {
+    flex: 1 1 auto;
   }
 }

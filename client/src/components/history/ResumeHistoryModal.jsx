@@ -40,6 +40,15 @@ export function ResumeHistoryModal({ isOpen, onClose }) {
     }
   }, [isOpen])
 
+  useEffect(() => {
+    if (!isOpen) return undefined
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [isOpen, onClose])
+
   const handleDelete = async (id) => {
     if (!window.confirm('Delete this metadata record from MySQL history?')) return
     try {
@@ -138,19 +147,19 @@ export function ResumeHistoryModal({ isOpen, onClose }) {
                   const sizeKb = Math.round(item.file_size / 1024)
                   return (
                     <tr className="history-row" key={item.id}>
-                      <td>
-                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+                      <td data-label="PDF Filename">
+                        <span className="history-filename">
                           📄 {item.file_name}
                         </span>
                       </td>
-                      <td>
+                      <td data-label="Template">
                         <span className={`template-badge ${tmpl.class}`}>{tmpl.label}</span>
                       </td>
-                      <td>{sizeKb} KB</td>
-                      <td style={{ color: 'var(--text-muted)', fontSize: '0.84rem' }}>
+                      <td data-label="File Size">{sizeKb} KB</td>
+                      <td data-label="Generated At" style={{ color: 'var(--text-muted)', fontSize: '0.84rem' }}>
                         {formatTimestamp(item.generation_timestamp)}
                       </td>
-                      <td>
+                      <td data-label="Action">
                         <button
                           className="delete-record-btn"
                           type="button"
@@ -173,7 +182,7 @@ export function ResumeHistoryModal({ isOpen, onClose }) {
           <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
             Total Recorded Exports: <strong>{records.length}</strong>
           </span>
-          <div style={{ display: 'flex', gap: '0.75rem' }}>
+          <div className="history-modal__footer-actions">
             <button className="builder-btn" type="button" onClick={reloadHistory}>
               🔄 Refresh
             </button>

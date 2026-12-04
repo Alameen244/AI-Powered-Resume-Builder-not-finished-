@@ -9,15 +9,15 @@
   left: 0;
   width: 100%;
   height: 50%;
-  background: #0c0c0d;
+  background: #070806;
 }
 .preloader__panel--top {
   top: 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(244, 239, 230, 0.06);
 }
 .preloader__panel--bottom {
   bottom: 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid rgba(244, 239, 230, 0.06);
 }
 .preloader__content {
   position: absolute;
@@ -26,44 +26,62 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 18px;
+  padding: 16px;
+  gap: 16px;
 }
 .preloader__brand {
   display: flex;
+  justify-content: center;
+  max-width: 100%;
   overflow: hidden;
+  padding-block: 0.08em;
 }
 .preloader__brand .letter {
   display: inline-block;
-  font-family: "Helvetica Neue", Arial, sans-serif;
-  font-weight: 700;
-  font-size: clamp(40px, 8vw, 84px);
-  letter-spacing: 0.02em;
-  color: #f4f4f2;
+  font-family: "Clash Display", "Geist", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: clamp(1.35rem, 6vw, 5.25rem);
+  letter-spacing: 0.015em;
+  color: #f4efe6;
   transform-origin: bottom center;
-  /* Prevent first-paint flash */
   opacity: 0;
-  transform: translate3d(0, -180px, 0);
-  will-change: transform, opacity;
+  will-change: transform, opacity, filter;
+}
+.preloader__progress {
+  width: min(220px, 60vw);
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(244, 239, 230, 0.12);
+  overflow: hidden;
+}
+.preloader__progress-bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #7f9b72, #c8a45d);
+  transform-origin: left center;
+  transform: scaleX(0);
 }
 .preloader__meta {
   display: flex;
   align-items: baseline;
   gap: 10px;
-  font-family: "Helvetica Neue", Arial, sans-serif;
-  color: #8f8f92;
+  font-family: "Geist", system-ui, sans-serif;
+  color: #b8b0a4;
   font-variant-numeric: tabular-nums;
 }
 .preloader__meta span:first-child {
   font-size: 15px;
-  color: #f4f4f2;
+  color: #c8a45d;
   font-weight: 600;
 }
 .preloader__meta-label {
   font-size: 12px;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 .preloader--done {
-  transition: opacity 0.3s ease;
+  transition: opacity 0.25s ease;
   opacity: 0;
 }
 
@@ -72,4 +90,4 @@
     transition: none !important;
     animation: none !important;
   }
-}/*# sourceMappingURL=Preloader.css.map */
+}

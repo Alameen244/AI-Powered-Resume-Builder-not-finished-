@@ -10,6 +10,12 @@ export function TemplateSelector({ selectedTemplate, onSelect }) {
             key={t.id}
             className={`template-choice ${selectedTemplate === t.id ? 'is-selected' : ''}`}
             onClick={() => onSelect(t.id)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault()
+                onSelect(t.id)
+              }
+            }}
             role="button"
             tabIndex={0}
           >

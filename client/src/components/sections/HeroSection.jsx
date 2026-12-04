@@ -5,7 +5,7 @@ export function HeroSection() {
   const { navigateTo } = useView()
 
   return (
-    <section className="section hero-section" id="top" aria-labelledby="hero-title">
+    <section className="section hero-section" id="top" data-chapter="01" aria-labelledby="hero-title">
       <div className="hero-copy">
         <p className="eyebrow">AI resume builder</p>
         <h1 id="hero-title"><span className="heading-glass-text">Build a resume that thinks before it writes.</span></h1>
@@ -26,6 +26,9 @@ export function HeroSection() {
         <span>AI bullet rewrites</span>
         <span>ATS template scanner</span>
         <span>Live resume coach</span>
+      </div>
+      <div className="hero-scroll-cue" aria-hidden="true">
+        <span />
       </div>
     </section>
   )

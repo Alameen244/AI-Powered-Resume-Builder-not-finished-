@@ -139,48 +139,147 @@
 
 .mouse-aura {
   position: fixed;
-  top: -120px;
-  left: -120px;
-  z-index: 3;
-  width: 240px;
-  height: 240px;
-  border-radius: 50%;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  width: 0;
+  height: 0;
   pointer-events: none;
-  mix-blend-mode: screen;
-  opacity: 0.58;
-  background:
-    radial-gradient(circle, rgba(244, 239, 230, 0.32), transparent 28%),
-    radial-gradient(circle, rgba(200, 164, 93, 0.44), transparent 58%);
-  filter: blur(7px);
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.mouse-aura span {
+.mouse-aura.is-visible {
+  opacity: 1;
+}
+
+.mouse-aura__halo {
   position: absolute;
-  top: 112px;
-  left: 112px;
-  width: 16px;
-  height: 16px;
-  border: 1px solid rgba(244, 239, 230, 0.78);
+  top: -115px;
+  left: -115px;
+  width: 230px;
+  height: 230px;
   border-radius: 50%;
-  background: rgba(200, 164, 93, 0.72);
-  box-shadow: 0 0 24px rgba(200, 164, 93, 0.68);
+  mix-blend-mode: screen;
+  opacity: 0.44;
+  background: radial-gradient(
+    circle,
+    rgba(244, 239, 230, 0.2) 0%,
+    rgba(200, 164, 93, 0.24) 28%,
+    transparent 64%
+  );
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1), opacity 320ms ease;
 }
 
-:root[data-theme='light'] .mouse-aura {
+.mouse-aura__ring {
+  position: absolute;
+  top: -21px;
+  left: -21px;
+  width: 42px;
+  height: 42px;
+  will-change: transform;
+}
+
+.mouse-aura__ring > i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1.5px solid rgba(200, 164, 93, 0.85);
+  background: radial-gradient(circle, rgba(200, 164, 93, 0.12), transparent 68%);
+  box-shadow:
+    0 0 18px rgba(200, 164, 93, 0.28),
+    inset 0 0 10px rgba(244, 239, 230, 0.16);
+  transition:
+    transform 340ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 260ms ease,
+    border-radius 320ms cubic-bezier(0.16, 1, 0.3, 1),
+    background 260ms ease,
+    box-shadow 320ms ease;
+}
+
+.mouse-aura__dot {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f4efe6;
+  box-shadow: 0 0 14px rgba(200, 164, 93, 0.92);
+  will-change: transform;
+  transition:
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    background 220ms ease,
+    opacity 220ms ease;
+}
+
+.mouse-aura.is-action .mouse-aura__ring > i {
+  transform: scale(1.42);
+  border-color: #f4efe6;
+  background: radial-gradient(circle, rgba(200, 164, 93, 0.26), transparent 70%);
+  box-shadow: 0 0 26px rgba(200, 164, 93, 0.42);
+}
+
+.mouse-aura.is-action .mouse-aura__halo {
+  transform: scale(1.18);
+  opacity: 0.65;
+}
+
+.mouse-aura.is-card .mouse-aura__ring > i {
+  transform: scale(1.56);
+  border-radius: 14px;
+  border-color: rgba(200, 164, 93, 0.95);
+  background: radial-gradient(circle, rgba(200, 164, 93, 0.18), transparent 72%);
+}
+
+.mouse-aura.is-pressed .mouse-aura__ring > i {
+  transform: scale(0.76);
+}
+
+.mouse-aura.is-pressed .mouse-aura__dot {
+  opacity: 0.6;
+}
+
+:root[data-theme='light'] .mouse-aura__halo {
   mix-blend-mode: normal;
-  opacity: 0.72;
-  background:
-    radial-gradient(circle, rgba(27, 33, 25, 0.18), transparent 28%),
-    radial-gradient(circle, rgba(196, 148, 49, 0.42), transparent 58%);
+  opacity: 0.56;
+  background: radial-gradient(
+    circle,
+    rgba(27, 33, 25, 0.08) 0%,
+    rgba(196, 148, 49, 0.26) 32%,
+    transparent 64%
+  );
 }
 
-:root[data-theme='light'] .mouse-aura span {
-  border-color: rgba(27, 33, 25, 0.62);
-  background: rgba(196, 148, 49, 0.86);
-  box-shadow: 0 0 24px rgba(196, 148, 49, 0.5);
+:root[data-theme='light'] .mouse-aura__ring > i {
+  border-color: rgba(152, 110, 26, 0.88);
+  background: radial-gradient(circle, rgba(196, 148, 49, 0.14), transparent 70%);
+  box-shadow: 0 0 16px rgba(196, 148, 49, 0.24);
+}
+
+:root[data-theme='light'] .mouse-aura__dot {
+  background: #1b2119;
+  box-shadow: 0 0 10px rgba(196, 148, 49, 0.6);
+}
+
+:root[data-theme='light'] .mouse-aura.is-action .mouse-aura__ring > i {
+  border-color: #1b2119;
+  background: radial-gradient(circle, rgba(196, 148, 49, 0.28), transparent 70%);
+}
+
+@media (hover: none), (pointer: coarse), (max-width: 1023px) {
+  .mouse-aura {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .mouse-aura {
+    display: none;
+  }
+
   .network-stage {
     position: absolute;
     height: 100dvh;

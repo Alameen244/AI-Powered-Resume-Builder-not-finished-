@@ -118,38 +118,13 @@ export function LiveResumePreview({
 
       {/* Download Status Notification */}
       {downloadNotice && (
-        <div
-          style={{
-            maxWidth: '820px',
-            width: '100%',
-            padding: '0.75rem 1.25rem',
-            borderRadius: '999px',
-            background: 'rgba(127, 155, 114, 0.15)',
-            border: '1px solid rgba(127, 155, 114, 0.35)',
-            color: '#7f9b72',
-            fontSize: '0.85rem',
-            textAlign: 'center',
-            fontWeight: 500,
-          }}
-        >
+        <div className="preview-notice preview-notice--success">
           {downloadNotice}
         </div>
       )}
 
       {downloadError && (
-        <div
-          style={{
-            maxWidth: '820px',
-            width: '100%',
-            padding: '0.75rem 1.25rem',
-            borderRadius: '999px',
-            background: 'rgba(255, 82, 82, 0.15)',
-            border: '1px solid rgba(255, 82, 82, 0.35)',
-            color: '#ff6b6b',
-            fontSize: '0.85rem',
-            textAlign: 'center',
-          }}
-        >
+        <div className="preview-notice preview-notice--error">
           ⚠️ {downloadError}
         </div>
       )}

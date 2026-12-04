@@ -1,7 +1,10 @@
 import { useState } from 'react'
+import Box from '@mui/material/Box'
 import { initialResumeState } from '../../data/initialResumeState.js'
 import { sampleResumeData } from '../../data/sampleResumeData.js'
 import { generateResumeAI } from '../../services/api.js'
+import { BuilderHeader } from '../../components/builder/BuilderHeader.jsx'
+import { BuilderFooter } from '../../components/builder/BuilderFooter.jsx'
 import { TemplateSelector } from '../../components/builder/TemplateSelector.jsx'
 import { PersonalSection } from '../../components/builder/sections/PersonalSection.jsx'
 import { EducationSection } from '../../components/builder/sections/EducationSection.jsx'
@@ -198,83 +201,33 @@ export default function BuilderPage({ onNavigate }) {
     }
   }
 
+  const switchViewMode = (nextMode) => {
+    setViewMode(nextMode)
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }
+
   return (
-    <div className="builder-shell">
-      {/* Sticky Header */}
-      <header className="builder-header">
-        <div className="builder-header__brand">
-          <button
-            className="builder-btn builder-btn--ghost"
-            type="button"
-            onClick={() => onNavigate('home')}
-            aria-label="Back to home page"
-          >
-            ←
-          </button>
-          <div className='left-header'>
-          <span className="builder-header__title">Resume Studio</span>
-          <span className="builder-header__badge">
-            {viewMode === 'preview' ? 'Live A4 Preview' : 'Interactive Form'}
-          </span>
-          </div>
-        </div>
-
-        {/* View Mode Switcher Pills */}
-        <div className="builder-header__actions">
-          <div style={{ display: 'flex', gap: '0.35rem', background: 'rgba(0,0,0,0.25)', padding: '0.25rem', borderRadius: '999px' }}>
-            <button
-              className={`builder-btn ${viewMode === 'form' ? 'builder-btn--primary' : 'builder-btn--ghost'}`}
-              type="button"
-              onClick={() => setViewMode('form')}
-              style={{ padding: '0.45rem 1rem', fontSize: '0.8rem' }}
-            >
-              📝 Form Editor
-            </button>
-            <button
-              className={`builder-btn ${viewMode === 'preview' ? 'builder-btn--primary' : 'builder-btn--ghost'}`}
-              type="button"
-              onClick={() => setViewMode('preview')}
-              style={{ padding: '0.45rem 1rem', fontSize: '0.8rem' }}
-            >
-              📄 Live Preview
-            </button>
-          </div>
-
-          <button
-            className="builder-btn"
-            type="button"
-            onClick={() => setShowHistory(true)}
-          >
-            📜 History
-          </button>
-          <button
-            className="builder-btn"
-            type="button"
-            onClick={() => {
-              setFormData(sampleResumeData)
-              setErrors({})
-              setIsValidated(false)
-              setAiResumeData(null)
-            }}
-          >
-            ✨ Fill Sample Data
-          </button>
-          <button
-            className="builder-btn builder-btn--ghost"
-            type="button"
-            onClick={() => {
-              if (window.confirm('Clear all form fields?')) {
-                setFormData(initialResumeState)
-                setErrors({})
-                setIsValidated(false)
-                setAiResumeData(null)
-              }
-            }}
-          >
-            Reset
-          </button>
-        </div>
-      </header>
+    <Box className="builder-shell">
+      <BuilderHeader
+        viewMode={viewMode}
+        onNavigateHome={() => onNavigate('home')}
+        onChangeViewMode={switchViewMode}
+        onOpenHistory={() => setShowHistory(true)}
+        onFillSample={() => {
+          setFormData(sampleResumeData)
+          setErrors({})
+          setIsValidated(false)
+          setAiResumeData(null)
+        }}
+        onReset={() => {
+          if (window.confirm('Clear all form fields?')) {
+            setFormData(initialResumeState)
+            setErrors({})
+            setIsValidated(false)
+            setAiResumeData(null)
+          }
+        }}
+      />
 
       {/* Conditionally Render Preview or Form */}
       {viewMode === 'preview' ? (
@@ -283,7 +236,7 @@ export default function BuilderPage({ onNavigate }) {
           aiData={aiResumeData}
           activeTemplate={formData.template}
           onSelectTemplate={(id) => setFormData((prev) => ({ ...prev, template: id }))}
-          onBackToEdit={() => setViewMode('form')}
+          onBackToEdit={() => switchViewMode('form')}
         />
       ) : (
         <>
@@ -426,73 +379,18 @@ export default function BuilderPage({ onNavigate }) {
             />
           )}
 
-          {/* Footer Navigation Bar */}
-          <footer className="form-footer">
-            <div className="form-footer__left" style={{ display: 'flex', gap: '0.75rem' }}>
-              {activeTab !== 'personal' ? (
-                <button
-                  className="builder-btn"
-                  type="button"
-                  onClick={() => {
-                    const curIdx = TABS.findIndex((t) => t.id === activeTab)
-                    if (curIdx > 0) {
-                      setActiveTab(TABS[curIdx - 1].id)
-                      scrollToForm()
-                    }
-                  }}
-                >
-                  ← Previous Section
-                </button>
-              ) : (
-                <button
-                  className="builder-btn builder-btn--ghost"
-                  type="button"
-                  onClick={() => onNavigate('home')}
-                >
-                  ← Back to Home
-                </button>
-              )}
-            </div>
-
-            <div className="form-footer__right" style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'center' }}>
-              <button
-                className="builder-btn"
-                type="button"
-                onClick={() => setViewMode('preview')}
-              >
-                📄 Preview Resume
-              </button>
-
-              {activeTab !== 'target' ? (
-                <button
-                  className="builder-btn builder-btn--primary"
-                  type="button"
-                  onClick={() => {
-                    const curIdx = TABS.findIndex((t) => t.id === activeTab)
-                    if (curIdx < TABS.length - 1) {
-                      setActiveTab(TABS[curIdx + 1].id)
-                      scrollToForm()
-                    }
-                  }}
-                >
-                  Next Section →
-                </button>
-              ) : (
-                <button
-                  className="builder-btn builder-btn--primary"
-                  type="button"
-                  disabled={isGenerating}
-                  onClick={handleGenerateAI}
-                  style={{
-                    opacity: isGenerating ? 0.65 : 1,
-                    cursor: isGenerating ? 'not-allowed' : 'pointer',
-                  }}
-                >
-                  {isGenerating ? '⏳ Generating Your Resume...' : '✨ Generate Your Resume'}
-                </button>
-              )}
-            </div>
-          </footer>
+          <BuilderFooter
+            activeTab={activeTab}
+            tabs={TABS}
+            isGenerating={isGenerating}
+            onNavigateHome={() => onNavigate('home')}
+            onSelectTab={(tabId) => {
+              setActiveTab(tabId)
+              scrollToForm()
+            }}
+            onPreview={() => switchViewMode('preview')}
+            onGenerateAI={handleGenerateAI}
+          />
         </>
       )}
       {/* PDF Generation History Modal */}
@@ -500,6 +398,6 @@ export default function BuilderPage({ onNavigate }) {
         isOpen={showHistory}
         onClose={() => setShowHistory(false)}
       />
-    </div>
+    </Box>
   )
 }

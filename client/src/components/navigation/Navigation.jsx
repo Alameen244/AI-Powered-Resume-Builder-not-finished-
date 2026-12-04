@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import AppBar from '@mui/material/AppBar'
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
@@ -11,6 +11,31 @@ export function Navigation({ mode, onToggleMode }) {
   const [open, setOpen] = useState(false)
   const { navigateTo } = useView()
   const modeLabel = mode === 'light' ? 'Light' : 'Dark'
+
+  useEffect(() => {
+    if (!open) return undefined
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setOpen(false)
+      }
+    }
+    const handleResize = () => {
+      if (window.innerWidth > 900) {
+        setOpen(false)
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    window.addEventListener('resize', handleResize, { passive: true })
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', handleKeyDown)
+      window.removeEventListener('resize', handleResize)
+    }
+  }, [open])
 
   return (
     <>
@@ -46,12 +71,13 @@ export function Navigation({ mode, onToggleMode }) {
           </button>
           <IconButton
             className={`menu-button ${open ? 'is-open' : ''}`}
+            disableRipple
             onClick={() => setOpen((value) => !value)}
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
           >
-            <span />
-            <span />
+            <span className="menu-button__line" aria-hidden="true" />
+            <span className="menu-button__line" aria-hidden="true" />
           </IconButton>
         </Box>
       </AppBar>

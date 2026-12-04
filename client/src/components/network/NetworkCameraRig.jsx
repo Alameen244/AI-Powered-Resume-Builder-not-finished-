@@ -7,16 +7,18 @@ import { sampleCameraPath } from '../../utils/animation.js'
 
 gsap.registerPlugin(ScrollTrigger)
 
-export function NetworkCameraRig({ focusedNode, reducedMotion }) {
-  const { camera, pointer } = useThree()
+export function NetworkCameraRig({ focusedNode, reducedMotion, pointerRef }) {
+  const { camera, size } = useThree()
   const progress = useRef(0)
   const target = useRef(new THREE.Vector3())
+  const goalPos = useRef(new THREE.Vector3())
+  const goalLook = useRef(new THREE.Vector3())
 
   useEffect(() => {
     const trigger = ScrollTrigger.create({
       start: 0,
-      end: () => document.body.scrollHeight - window.innerHeight,
-      scrub: 0.7,
+      end: () => Math.max(1, document.body.scrollHeight - window.innerHeight),
+      scrub: 0.75,
       onUpdate: (self) => {
         progress.current = self.progress
       },
@@ -24,21 +26,27 @@ export function NetworkCameraRig({ focusedNode, reducedMotion }) {
     return () => trigger.kill()
   }, [])
 
-  useFrame(() => {
+  useFrame((_, delta) => {
     const sampled = sampleCameraPath(reducedMotion ? Math.min(progress.current, 0.35) : progress.current)
-    const cursor = reducedMotion ? [0, 0] : [pointer.x * 0.28, pointer.y * 0.16]
-    const position = new THREE.Vector3(
-      sampled.position[0] + cursor[0],
-      sampled.position[1] + cursor[1],
-      sampled.position[2],
+    const px = reducedMotion ? 0 : pointerRef?.current?.x || 0
+    const py = reducedMotion ? 0 : pointerRef?.current?.y || 0
+    const aspect = size.width / Math.max(1, size.height)
+    const zPullback = aspect < 1 ? (1 - aspect) * 3.8 : 0
+
+    goalPos.current.set(
+      sampled.position[0] + px * 0.42,
+      sampled.position[1] + py * 0.24,
+      sampled.position[2] + zPullback - (focusedNode ? 0.9 : 0),
+    )
+    goalLook.current.set(
+      sampled.lookAt[0] + px * 0.14,
+      sampled.lookAt[1] + py * 0.08,
+      sampled.lookAt[2],
     )
 
-    if (focusedNode) {
-      position.z -= 0.9
-    }
-
-    camera.position.lerp(position, 0.055)
-    target.current.lerp(new THREE.Vector3(...sampled.lookAt), 0.06)
+    const k = reducedMotion ? 1 : 1 - Math.exp(-delta * 4.2)
+    camera.position.lerp(goalPos.current, k)
+    target.current.lerp(goalLook.current, k)
     camera.lookAt(target.current)
   })
 

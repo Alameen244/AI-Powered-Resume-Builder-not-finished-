@@ -35,35 +35,20 @@ export function TargetJobSection({
         </div>
 
         {/* AI Action Box */}
-        <div
-          style={{
-            marginTop: '2rem',
-            padding: '1.75rem',
-            borderRadius: '1.25rem',
-            background: 'rgba(200, 164, 93, 0.06)',
-            border: '1px solid rgba(200, 164, 93, 0.3)',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '1rem',
-          }}
-        >
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
-            <div>
-              <h3 style={{ fontFamily: 'Clash Display', margin: '0 0 0.35rem', fontSize: '1.3rem', color: 'var(--text-strong)' }}>
-                AI Resume Enhancement
-              </h3>
-              <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--text-muted)' }}>
+        <div className="ai-enhance-box">
+          <div className="ai-enhance-box__header">
+            <div className="ai-enhance-box__copy">
+              <h3>AI Resume Enhancement</h3>
+              <p>
                 Rewrites bullet points with strong action verbs, polishes your professional summary, and optimizes phrasing for ATS systems.
               </p>
             </div>
             <button
-              className="builder-btn builder-btn--primary"
+              className="builder-btn builder-btn--primary ai-enhance-box__cta"
               type="button"
               disabled={isGenerating}
               onClick={onGenerateAI}
               style={{
-                fontSize: '0.95rem',
-                padding: '0.75rem 1.75rem',
                 opacity: isGenerating ? 0.65 : 1,
                 cursor: isGenerating ? 'not-allowed' : 'pointer',
               }}
@@ -83,19 +68,9 @@ export function TargetJobSection({
         </div>
 
         {/* Readiness Overview */}
-        <div
-          style={{
-            marginTop: '1.75rem',
-            padding: '1.25rem 1.5rem',
-            borderRadius: '1rem',
-            background: 'rgba(255, 255, 255, 0.02)',
-            border: '1px solid var(--panel-line)',
-          }}
-        >
-          <h4 style={{ fontFamily: 'Clash Display', margin: '0 0 0.4rem', fontSize: '1rem' }}>
-            Input Verification Checklist
-          </h4>
-          <p style={{ fontSize: '0.84rem', color: 'var(--text-muted)', margin: '0 0 0.75rem' }}>
+        <div className="readiness-card">
+          <h4>Input Verification Checklist</h4>
+          <p className="readiness-card__status">
             {isValidated ? (
               <span style={{ color: '#7f9b72', fontWeight: 600 }}>
                 ✓ All mandatory fields are satisfied. Ready for AI generation and Live Preview.
@@ -104,7 +79,7 @@ export function TargetJobSection({
               'Click "Validate Form & Review" below or generate directly to verify required fields.'
             )}
           </p>
-          <div style={{ display: 'flex', gap: '1.75rem', fontSize: '0.84rem', flexWrap: 'wrap' }}>
+          <div className="readiness-grid">
             <div>
               <strong>Candidate:</strong> {formData.personal.fullName || '—'}
             </div>

@@ -1,57 +1,95 @@
 import { useEffect } from 'react'
 import gsap from 'gsap'
 
-const HERO_CONTENT_SELECTOR =
-  '.eyebrow, h1, .hero-lede, .magnetic-button, .hero-aside span'
-
 export function useInitialHeroAnimation(disabled = false, ready = false) {
   useEffect(() => {
-    if (disabled || !ready) return undefined
+    if (disabled) return undefined
+    const hero = document.querySelector('.hero-section')
+    if (!hero) return undefined
 
-    const context = gsap.context(() => {
-      const hero = document.querySelector('.hero-section')
-      if (!hero) return
+    if (!ready) {
+      gsap.set(hero, { opacity: 0 })
+      return undefined
+    }
 
-      const content = hero.querySelectorAll(HERO_CONTENT_SELECTOR)
+    const mm = gsap.matchMedia()
+    mm.add(
+      {
+        isDesktop: '(min-width: 901px)',
+        isMobile: '(max-width: 900px)',
+      },
+      (context) => {
+        const { isMobile } = context.conditions
+        const eyebrow = hero.querySelector('.eyebrow')
+        const heading = hero.querySelector('h1')
+        const lede = hero.querySelector('.hero-lede')
+        const cta = hero.querySelector('.magnetic-button')
+        const asideChips = hero.querySelectorAll('.hero-aside span')
+        const scrollCue = hero.querySelector('.hero-scroll-cue')
 
-      const timeline = gsap.timeline({ defaults: { ease: 'expo.out' } })
+        const timeline = gsap.timeline({ defaults: { ease: 'expo.out' } })
 
-      timeline
-        .fromTo(
-          hero,
-          {
-            x: -72,
-            y: 42,
-            opacity: 0,
-            scale: 0.94,
-            rotate: -1.2,
-            filter: 'blur(12px)',
-          },
-          {
-            x: 0,
-            y: 0,
-            opacity: 1,
-            scale: 1,
-            rotate: 0,
-            filter: 'blur(0px)',
-            duration: 1.45,
-          },
-        )
-        .fromTo(
-          content,
-          { x: -34, y: 46, opacity: 0, filter: 'blur(10px)' },
-          {
-            x: 0,
-            y: 0,
-            opacity: 1,
-            filter: 'blur(0px)',
-            duration: 1.3,
-            stagger: 0.06,
-          },
-          '-=1.1',
-        )
-    })
+        timeline
+          .set(hero, { opacity: 1 })
+          .fromTo(
+            eyebrow,
+            { y: 16, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.7, clearProps: 'transform' },
+            0.05,
+          )
+          .fromTo(
+            heading,
+            {
+              y: isMobile ? 26 : 42,
+              opacity: 0,
+              filter: isMobile ? 'blur(6px)' : 'blur(10px)',
+            },
+            {
+              y: 0,
+              opacity: 1,
+              filter: 'blur(0px)',
+              duration: isMobile ? 0.95 : 1.15,
+              clearProps: 'transform,filter',
+            },
+            0.14,
+          )
+          .fromTo(
+            lede,
+            { y: 20, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.85, clearProps: 'transform' },
+            0.34,
+          )
+          .fromTo(
+            cta,
+            { y: 18, scale: 0.94, opacity: 0 },
+            { y: 0, scale: 1, opacity: 1, duration: 0.85, clearProps: 'transform' },
+            0.46,
+          )
+          .fromTo(
+            asideChips,
+            { x: isMobile ? 0 : 28, y: isMobile ? 16 : 0, opacity: 0 },
+            {
+              x: 0,
+              y: 0,
+              opacity: 1,
+              duration: 0.78,
+              stagger: 0.08,
+              clearProps: 'transform',
+            },
+            0.48,
+          )
 
-    return () => context.revert()
+        if (scrollCue) {
+          timeline.fromTo(
+            scrollCue,
+            { scaleY: 0, opacity: 0 },
+            { scaleY: 1, opacity: 1, duration: 0.8, clearProps: 'transform' },
+            0.66,
+          )
+        }
+      },
+    )
+
+    return () => mm.revert()
   }, [disabled, ready])
 }
