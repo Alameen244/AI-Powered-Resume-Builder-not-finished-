@@ -24,6 +24,14 @@ class GeminiService
 
         $config = Gemini::getConfig();
         $primaryModel = $config['model'];
+        $ipResolveMode = strtolower(trim((string) ($config['ip_resolve'] ?? 'auto')));
+        $proxy = trim((string) ($config['proxy'] ?? ''));
+
+        $ipResolveFlag = match ($ipResolveMode) {
+            'v4', 'ipv4', '4' => CURL_IPRESOLVE_V4,
+            'v6', 'ipv6', '6' => CURL_IPRESOLVE_V6,
+            default           => CURL_IPRESOLVE_WHATEVER,
+        };
 
         // Models to try in case of 503 high-demand spike
         $modelCandidates = array_unique([
@@ -54,27 +62,26 @@ class GeminiService
 
         foreach ($modelCandidates as $model) {
             $url = Gemini::getEndpointUrl($model);
+            $result = self::sendRequest($url, $payloadJson, $ipResolveFlag, $proxy);
 
-            $ch = curl_init($url);
-            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-            curl_setopt($ch, CURLOPT_POST, true);
-            curl_setopt($ch, CURLOPT_POSTFIELDS, $payloadJson);
-            curl_setopt($ch, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);
-            curl_setopt($ch, CURLOPT_IPRESOLVE, CURL_IPRESOLVE_V4);
-            curl_setopt($ch, CURLOPT_TIMEOUT, 30);
-            curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true);
+            if (
+                $ipResolveMode === 'auto'
+                && $result['httpCode'] === 400
+                && stripos((string) ($result['decoded']['error']['message'] ?? ''), 'location is not supported') !== false
+            ) {
+                $v6Result = self::sendRequest($url, $payloadJson, CURL_IPRESOLVE_V6, $proxy);
+                if ($v6Result['response'] !== false) {
+                    $result = $v6Result;
+                }
+            }
 
-            $response = curl_exec($ch);
-            $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-            $curlError = curl_error($ch);
-            curl_close($ch);
-
-            if ($response === false) {
-                $lastError = "cURL Network Error: {$curlError}";
+            if ($result['response'] === false) {
+                $lastError = "cURL Network Error: {$result['curlError']}";
                 continue;
             }
 
-            $decodedResponse = json_decode($response, true);
+            $httpCode = $result['httpCode'];
+            $decodedResponse = $result['decoded'];
 
             if ($httpCode === 200 && !empty($decodedResponse['candidates'][0]['content']['parts'][0]['text'])) {
                 $rawText = $decodedResponse['candidates'][0]['content']['parts'][0]['text'];
@@ -102,6 +109,39 @@ class GeminiService
         }
 
         throw new RuntimeException($lastError ?: "Failed to generate resume with Gemini. Please try again.");
+    }
+
+    /**
+     * Execute a Gemini API cURL request with configurable IP resolution and optional proxy.
+     */
+    private static function sendRequest(string $url, string $payloadJson, int $ipResolveFlag, string $proxy = ''): array
+    {
+        $ch = curl_init($url);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_POST, true);
+        curl_setopt($ch, CURLOPT_POSTFIELDS, $payloadJson);
+        curl_setopt($ch, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);
+        curl_setopt($ch, CURLOPT_IPRESOLVE, $ipResolveFlag);
+        curl_setopt($ch, CURLOPT_TIMEOUT, 30);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true);
+
+        if ($proxy !== '') {
+            curl_setopt($ch, CURLOPT_PROXY, $proxy);
+        }
+
+        $response = curl_exec($ch);
+        $httpCode = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        $curlError = curl_error($ch);
+        curl_close($ch);
+
+        $decoded = is_string($response) ? json_decode($response, true) : null;
+
+        return [
+            'response'  => $response,
+            'httpCode'  => $httpCode,
+            'curlError' => $curlError,
+            'decoded'   => is_array($decoded) ? $decoded : null,
+        ];
     }
 
     /**

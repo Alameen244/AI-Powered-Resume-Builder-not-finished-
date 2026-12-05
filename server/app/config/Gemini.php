@@ -12,8 +12,10 @@ class Gemini
     public static function getConfig(): array
     {
         return [
-            'api_key' => Env::get('GEMINI_API_KEY', ''),
-            'model'   => Env::get('GEMINI_MODEL', 'gemini-3.1-flash-lite'),
+            'api_key'    => Env::get('GEMINI_API_KEY', ''),
+            'model'      => Env::get('GEMINI_MODEL', 'gemini-3.1-flash-lite'),
+            'ip_resolve' => Env::get('GEMINI_IP_RESOLVE', 'auto'),
+            'proxy'      => Env::get('GEMINI_PROXY', ''),
         ];
     }
 
