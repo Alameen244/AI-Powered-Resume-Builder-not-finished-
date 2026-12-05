@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Models\Resume;
+use App\Services\TelegramService;
 use App\Utils\Response;
 use App\Utils\Validator;
 use Throwable;
@@ -101,6 +102,8 @@ class ResumeController
                 Response::error('Could not save resume metadata to database.', 500);
                 return;
             }
+
+            TelegramService::notifyResumeCreated($created);
 
             Response::json($created, 201, 'Resume metadata saved successfully');
         } catch (Throwable $e) {

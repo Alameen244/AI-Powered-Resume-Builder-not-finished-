@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Services\GeminiService;
+use App\Services\TelegramService;
 use App\Utils\Response;
 use App\Utils\Validator;
 use Throwable;
@@ -48,6 +49,8 @@ class AIController
 
             // Invoke Gemini Service
             $generatedResume = GeminiService::generateResume($body);
+
+            TelegramService::notifyAiGenerated($body);
 
             Response::json($generatedResume, 200, 'Resume generated successfully with Gemini AI');
         } catch (Throwable $e) {
