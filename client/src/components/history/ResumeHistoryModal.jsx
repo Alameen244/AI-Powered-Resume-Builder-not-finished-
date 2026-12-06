@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { getResumeHistory, deleteResumeRecord } from '../../services/api.js'
+import { PinVerificationModal } from './PinVerificationModal.jsx'
 import './history.css'
 
 const SKELETON_ROWS = [0, 1, 2]
@@ -9,6 +10,10 @@ export function ResumeHistoryModal({ isOpen, onClose }) {
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState(null)
   const [prevOpen, setPrevOpen] = useState(false)
+
+  const [pendingDelete, setPendingDelete] = useState(null)
+  const [pinStatus, setPinStatus] = useState('idle') // 'idle' | 'verifying' | 'error' | 'unlocked'
+  const [pinError, setPinError] = useState('')
   const requestIdRef = useRef(0)
 
   if (isOpen !== prevOpen) {
@@ -16,6 +21,10 @@ export function ResumeHistoryModal({ isOpen, onClose }) {
     if (isOpen) {
       setIsLoading(true)
       setError(null)
+    } else {
+      setPendingDelete(null)
+      setPinStatus('idle')
+      setPinError('')
     }
   }
 
@@ -53,19 +62,38 @@ export function ResumeHistoryModal({ isOpen, onClose }) {
   useEffect(() => {
     if (!isOpen) return undefined
     const handleKeyDown = (event) => {
-      if (event.key === 'Escape') onClose()
+      if (event.key === 'Escape' && !pendingDelete) {
+        onClose()
+      }
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [isOpen, onClose])
+  }, [isOpen, pendingDelete, onClose])
 
-  const handleDelete = async (id) => {
-    if (!window.confirm('Delete this metadata record from MySQL history?')) return
+  const openPinPrompt = (record) => {
+    setPendingDelete(record)
+    setPinStatus('idle')
+    setPinError('')
+  }
+
+  const handleConfirmDelete = async (pin) => {
+    if (!pendingDelete) return
+    setPinStatus('verifying')
+    setPinError('')
+
     try {
-      await deleteResumeRecord(id)
-      setRecords((prev) => prev.filter((r) => r.id !== id))
+      await deleteResumeRecord(pendingDelete.id, pin)
+      setPinStatus('unlocked')
+      const deletedId = pendingDelete.id
+
+      window.setTimeout(() => {
+        setRecords((prev) => prev.filter((r) => r.id !== deletedId))
+        setPendingDelete(null)
+        setPinStatus('idle')
+      }, 420)
     } catch (err) {
-      alert('Failed to delete record: ' + err.message)
+      setPinStatus('error')
+      setPinError(err.message || 'Incorrect verification PIN.')
     }
   }
 
@@ -100,7 +128,6 @@ export function ResumeHistoryModal({ isOpen, onClose }) {
   return (
     <div className="history-overlay" onClick={onClose} role="dialog" aria-modal="true" aria-labelledby="history-modal-title">
       <div className="history-modal" onClick={(e) => e.stopPropagation()}>
-        {/* Header */}
         <div className="history-modal__header">
           <div>
             <h3 className="history-modal__title" id="history-modal-title">PDF Generation History</h3>
@@ -113,7 +140,6 @@ export function ResumeHistoryModal({ isOpen, onClose }) {
           </button>
         </div>
 
-        {/* Privacy Notice Banner */}
         <div className="history-disclaimer">
           <strong>🔒 Privacy & Data Minimization Notice:</strong> This database table records only
           PDF file generation metadata (filename, byte size, chosen template, and timestamp). In
@@ -122,7 +148,6 @@ export function ResumeHistoryModal({ isOpen, onClose }) {
           strictly on your local device.
         </div>
 
-        {/* Content Area */}
         <div className="history-scroll">
           {isLoading ? (
             <div className="history-loader" role="status" aria-live="polite" aria-label="Loading resume history">
@@ -201,7 +226,7 @@ export function ResumeHistoryModal({ isOpen, onClose }) {
                         <button
                           className="delete-record-btn"
                           type="button"
-                          onClick={() => handleDelete(item.id)}
+                          onClick={() => openPinPrompt(item)}
                           title="Delete metadata record"
                         >
                           🗑️ Delete
@@ -215,7 +240,6 @@ export function ResumeHistoryModal({ isOpen, onClose }) {
           )}
         </div>
 
-        {/* Footer */}
         <div className="history-modal__footer">
           <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
             Total Recorded Exports: <strong>{records.length}</strong>
@@ -236,6 +260,19 @@ export function ResumeHistoryModal({ isOpen, onClose }) {
           </div>
         </div>
       </div>
+
+      <PinVerificationModal
+        targetRecord={pendingDelete}
+        isDeleting={pinStatus === 'verifying'}
+        status={pinStatus}
+        errorMessage={pinError}
+        onCancel={() => {
+          setPendingDelete(null)
+          setPinStatus('idle')
+          setPinError('')
+        }}
+        onSubmitPin={handleConfirmDelete}
+      />
     </div>
   )
 }

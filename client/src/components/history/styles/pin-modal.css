@@ -1,0 +1,382 @@
+/* Animated Vault PIN Verification Dialog (Liquid Glass + Spring Choreography) */
+.pin-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: clamp(0.75rem, 3vw, 1.5rem);
+  background: rgba(5, 6, 4, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  animation: pinFadeIn 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pin-modal {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 420px;
+  padding: clamp(1.35rem, 4vw, 2rem);
+  border-radius: 1.75rem;
+  border: none;
+  background: var(--panel-bg-strong);
+  box-shadow:
+    0 32px 68px -18px rgba(0, 0, 0, 0.85),
+    inset 0 1px 1px rgba(255, 255, 255, 0.12);
+  display: grid;
+  justify-items: center;
+  gap: 1.15rem;
+  text-align: center;
+  animation: pinCardIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.pin-modal::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.25px;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(200, 164, 93, 0.52) 0%,
+    rgba(244, 239, 230, 0.16) 28%,
+    transparent 55%,
+    rgba(200, 164, 93, 0.38) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+.pin-modal.is-error {
+  animation: pinShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+.pin-modal.is-error::before {
+  background: linear-gradient(180deg, rgba(255, 107, 107, 0.72), rgba(255, 107, 107, 0.18));
+}
+
+.pin-modal.is-unlocked::before {
+  background: linear-gradient(180deg, rgba(127, 155, 114, 0.85), rgba(127, 155, 114, 0.28));
+}
+
+/* Animated Vault Lock Emblem */
+.pin-vault {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+}
+
+.pin-vault__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  pointer-events: none;
+}
+
+.pin-vault__ring--outer {
+  border-top-color: var(--accent);
+  border-right-color: color-mix(in srgb, var(--accent) 28%, transparent);
+  animation: historySpin 4s linear infinite;
+}
+
+.pin-vault__ring--inner {
+  inset: 8px;
+  border-bottom-color: var(--accent-2);
+  border-left-color: color-mix(in srgb, var(--accent-2) 32%, transparent);
+  animation: historySpinReverse 2.8s linear infinite;
+}
+
+.pin-modal.is-verifying .pin-vault__ring--outer {
+  animation-duration: 0.9s;
+}
+
+.pin-modal.is-verifying .pin-vault__ring--inner {
+  animation-duration: 0.7s;
+}
+
+.pin-vault__core {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  background: rgba(200, 164, 93, 0.12);
+  border: 1px solid rgba(200, 164, 93, 0.35);
+  transition:
+    color 0.3s ease,
+    background 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.pin-vault__shackle {
+  transform-origin: 7.5px 10px;
+  transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.pin-modal.is-error .pin-vault__core {
+  color: #ff6b6b;
+  background: rgba(255, 107, 107, 0.14);
+  border-color: rgba(255, 107, 107, 0.45);
+}
+
+.pin-modal.is-unlocked .pin-vault__core {
+  color: #7f9b72;
+  background: rgba(127, 155, 114, 0.18);
+  border-color: rgba(127, 155, 114, 0.55);
+  transform: scale(1.08);
+}
+
+.pin-modal.is-unlocked .pin-vault__shackle {
+  transform: translateY(-2.5px) rotate(-22deg);
+}
+
+.pin-modal__header {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.pin-modal__eyebrow {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.pin-modal__header h4 {
+  margin: 0;
+  font-family: 'Clash Display', sans-serif;
+  font-size: clamp(1.15rem, 3vw, 1.38rem);
+  color: var(--text-strong);
+}
+
+.pin-modal__header p {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.pin-modal__header code {
+  color: var(--text-strong);
+  font-size: 0.8rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.35rem;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+/* Segmented Keycode Slots */
+.pin-slots-wrap {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: text;
+}
+
+.pin-hidden-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 52px;
+  opacity: 0;
+  cursor: text;
+  font-size: 16px;
+}
+
+.pin-slots {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: clamp(0.4rem, 2vw, 0.65rem);
+  pointer-events: none;
+}
+
+.pin-slot {
+  width: clamp(42px, 11vw, 50px);
+  height: clamp(48px, 12vw, 56px);
+  border-radius: 0.85rem;
+  border: 1px solid var(--panel-line);
+  background: rgba(255, 255, 255, 0.035);
+  display: grid;
+  place-items: center;
+  transition:
+    border-color 0.22s ease,
+    background 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.pin-slot.is-active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(200, 164, 93, 0.2);
+}
+
+.pin-slot.is-filled {
+  border-color: color-mix(in srgb, var(--accent) 65%, transparent);
+  background: rgba(200, 164, 93, 0.1);
+}
+
+.pin-slot__glyph {
+  font-family: 'Clash Display', 'Geist', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text-strong);
+  animation: pinDigitPop 0.26s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.pin-slot.is-active .pin-slot__caret {
+  width: 2px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--accent);
+  animation: pinCaretBlink 1s steps(2, start) infinite;
+}
+
+.pin-peek-btn {
+  position: relative;
+  z-index: 2;
+  background: transparent;
+  border: 0;
+  color: var(--text-muted);
+  font-family: 'Geist', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 0.2rem 0.55rem;
+  transition: color 0.2s ease;
+}
+
+.pin-peek-btn:hover {
+  color: var(--accent);
+}
+
+.pin-feedback {
+  width: 100%;
+  padding: 0.55rem 0.85rem;
+  border-radius: 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  animation: pinFadeIn 0.2s ease;
+}
+
+.pin-feedback--error {
+  color: #ff6b6b;
+  background: rgba(255, 107, 107, 0.12);
+  border: 1px solid rgba(255, 107, 107, 0.35);
+}
+
+.pin-feedback--success {
+  color: #7f9b72;
+  background: rgba(127, 155, 114, 0.14);
+  border: 1px solid rgba(127, 155, 114, 0.4);
+}
+
+.pin-modal__actions {
+  display: flex;
+  width: 100%;
+  gap: 0.65rem;
+  margin-top: 0.25rem;
+}
+
+.pin-modal__actions .builder-btn {
+  flex: 1 1 0;
+}
+
+.pin-submit-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+@keyframes pinFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pinCardIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pinDigitPop {
+  from {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pinCaretBlink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes pinShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-9px);
+  }
+  40% {
+    transform: translateX(8px);
+  }
+  60% {
+    transform: translateX(-6px);
+  }
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+:root[data-theme='light'] .pin-slot {
+  background: rgba(255, 255, 255, 0.62);
+}
+
+:root[data-theme='light'] .pin-modal__header code {
+  background: rgba(27, 33, 25, 0.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pin-overlay,
+  .pin-modal,
+  .pin-vault__ring,
+  .pin-slot__glyph,
+  .pin-slot__caret {
+    animation: none !important;
+  }
+}

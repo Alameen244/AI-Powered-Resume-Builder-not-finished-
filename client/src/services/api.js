@@ -107,11 +107,14 @@ export async function getResumeHistory(limit = 50) {
 /**
  * Delete a specific metadata record from MySQL database.
  */
-export async function deleteResumeRecord(id) {
+export async function deleteResumeRecord(id, pin) {
   const url = `${API_BASE_URL}/api/resumes/${id}`
   const response = await fetch(url, {
     method: 'DELETE',
-    headers: { Accept: 'application/json' },
+    headers: {
+      Accept: 'application/json',
+      'X-Delete-Pin': pin,
+    },
   })
 
   const json = await response.json()

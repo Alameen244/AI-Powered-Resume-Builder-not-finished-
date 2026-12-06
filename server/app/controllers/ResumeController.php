@@ -4,6 +4,7 @@ namespace App\Controllers;
 
 use App\Models\Resume;
 use App\Services\TelegramService;
+use App\Utils\Env;
 use App\Utils\Response;
 use App\Utils\Validator;
 use Throwable;
@@ -121,6 +122,24 @@ class ResumeController
             $id = isset($params['id']) ? (int)$params['id'] : 0;
             if ($id <= 0) {
                 Response::error('Invalid resume ID specified', 400);
+                return;
+            }
+
+            $expectedPin = trim((string)Env::get('DELETE_ADMIN_PIN', ''));
+            if ($expectedPin === '') {
+                Response::error('Delete verification PIN is not configured on the server.', 503);
+                return;
+            }
+
+            $body = Validator::getJsonBody() ?? [];
+            $providedPin = trim((string)($_SERVER['HTTP_X_DELETE_PIN'] ?? ($body['pin'] ?? '')));
+            if ($providedPin === '') {
+                Response::error('Verification PIN is required to delete resume records.', 401);
+                return;
+            }
+
+            if (!hash_equals($expectedPin, $providedPin)) {
+                Response::error('Incorrect verification PIN. Deletion denied.', 403);
                 return;
             }
 
