@@ -1,0 +1,318 @@
+/* Chapters 03–04: Templates, Product Visuals & Media */
+.resume-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr 1fr;
+  gap: clamp(18px, 3vw, 34px);
+  align-items: stretch;
+}
+
+.resume-card {
+  padding: 8px;
+  min-height: 360px;
+  min-width: 0;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+}
+
+.resume-card:nth-child(2) {
+  position: relative;
+  top: 54px;
+}
+
+.resume-card__inner {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 26px;
+  background: linear-gradient(
+    180deg,
+    rgba(244, 239, 230, 0.08),
+    rgba(244, 239, 230, 0.02)
+  );
+}
+
+.resume-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: auto;
+}
+
+.resume-card__top > span {
+  width: 42px;
+  height: 5px;
+  border-radius: 999px;
+  transition: width 520ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.resume-card__specimen {
+  display: grid;
+  gap: 5px;
+  width: 58px;
+  padding: 9px 8px;
+  border: 1px solid rgba(244, 239, 230, 0.14);
+  background: rgba(244, 239, 230, 0.04);
+  transition:
+    transform 480ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 360ms ease;
+}
+
+.resume-card__specimen b {
+  display: block;
+  width: 55%;
+  height: 4px;
+  background: var(--card-accent, var(--accent));
+}
+
+.resume-card__specimen i {
+  display: block;
+  height: 2px;
+  background: rgba(244, 239, 230, 0.28);
+}
+
+.resume-card__specimen i:nth-of-type(2) {
+  width: 78%;
+}
+
+.resume-card__specimen i:nth-of-type(3) {
+  width: 62%;
+}
+
+.resume-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 22px 0 8px;
+}
+
+.resume-card__tags em {
+  font-style: normal;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--card-accent, var(--accent));
+  padding: 3px 8px;
+  border: 1px solid color-mix(in srgb, var(--card-accent, var(--accent)) 36%, transparent);
+  background: color-mix(in srgb, var(--card-accent, var(--accent)) 8%, transparent);
+}
+
+.resume-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 24%,
+    rgba(244, 239, 230, 0.08) 48%,
+    transparent 72%
+  );
+  transform: translateX(-125%);
+  transition: transform 760ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-stack {
+  display: grid;
+  gap: 72px;
+}
+
+.project-piece {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.34fr) minmax(0, 0.66fr);
+  gap: clamp(22px, 5vw, 72px);
+  align-items: center;
+  padding: clamp(18px, 3vw, 34px);
+}
+
+.project-piece > div {
+  min-width: 0;
+}
+
+.project-piece:hover {
+  border-color: rgba(200, 164, 93, 0.45);
+}
+
+.product-visual {
+  position: relative;
+  min-width: 0;
+  min-height: clamp(360px, 38vw, 540px);
+  padding: 8px;
+  overflow: hidden;
+  border: 1px solid var(--panel-line);
+  background:
+    linear-gradient(135deg, rgba(244, 239, 230, 0.09), transparent 44%),
+    var(--panel-bg-strong);
+}
+
+.product-visual::before {
+  position: absolute;
+  inset: 18px;
+  content: "";
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  transform: rotate(-1.2deg);
+  pointer-events: none;
+}
+
+.product-visual__toolbar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px;
+  color: var(--text-strong);
+  background: rgba(7, 8, 6, 0.38);
+}
+
+.product-visual__toolbar span {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.product-visual__toolbar strong {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--button-fg);
+  background: var(--button-bg);
+}
+
+.product-visual__body {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(180px, 0.52fr) minmax(160px, 0.48fr);
+  gap: clamp(18px, 3vw, 34px);
+  align-items: end;
+  min-height: 360px;
+  padding: clamp(22px, 4vw, 48px);
+}
+
+.product-visual__paper {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  gap: 15px;
+  min-width: 0;
+  min-height: 330px;
+  padding: clamp(22px, 4vw, 38px);
+  color: #171912;
+  background: linear-gradient(160deg, #f7f0df, #d6cab1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transform: rotate(-2.6deg);
+  transition:
+    transform 760ms cubic-bezier(0.32, 0.72, 0, 1),
+    box-shadow 760ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.product-visual__scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--visual-accent, var(--accent)), transparent);
+  opacity: 0.7;
+  pointer-events: none;
+  animation: visualScan 4.8s ease-in-out infinite;
+}
+
+@keyframes visualScan {
+  0%,
+  100% {
+    transform: translateY(18px);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translateY(290px);
+    opacity: 0.85;
+  }
+}
+
+.project-piece:hover .product-visual__paper {
+  transform: translateY(-8px) rotate(-1.2deg);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.18);
+}
+
+.product-visual__paper i {
+  display: block;
+  width: 42%;
+  height: 9px;
+}
+
+.product-visual__paper h4 {
+  max-width: 320px;
+  margin: 4px 0 0;
+  font-family: "Clash Display", sans-serif;
+  font-size: clamp(2rem, 4vw, 4.4rem);
+  line-height: 0.94;
+}
+
+.product-visual__paper p {
+  margin: 0;
+  color: #536052;
+  font-size: 0.9rem;
+}
+
+.product-visual__paper > span {
+  display: block;
+  height: 8px;
+  background: rgba(23, 25, 18, 0.28);
+}
+
+.product-visual__paper > span:nth-of-type(2) {
+  width: 86%;
+}
+
+.product-visual__paper > span:nth-of-type(3) {
+  width: 72%;
+}
+
+.product-visual__paper > span:nth-of-type(4) {
+  width: 58%;
+}
+
+.product-visual__panel {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.product-visual__panel div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  color: var(--text-strong);
+  background: color-mix(in srgb, var(--panel-bg-strong) 78%, transparent);
+  transform: translateX(calc(var(--i) * -18px));
+}
+
+.product-visual__panel b {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--accent) 56%, transparent);
+}
+
+.video-shell {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #11130f;
+}
+
+.video-shell video,
+.video-shell img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  opacity: 0.82;
+}

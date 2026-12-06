@@ -1,0 +1,150 @@
+/* History Table, Badges, Empty State & Footer Controls */
+.history-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 0.5rem;
+  font-size: 0.88rem;
+  text-align: left;
+}
+
+.history-table th {
+  padding: 0.6rem 1rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  font-weight: 600;
+  border-bottom: 1px solid var(--panel-line);
+}
+
+.history-table tr.history-row {
+  background: rgba(255, 255, 255, 0.02);
+  transition: background 0.2s ease;
+  animation: historyRowIn 0.42s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--row-i, 0) * 40ms) both;
+}
+
+@keyframes historyRowIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.history-table tr.history-row:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.history-table td {
+  padding: 0.85rem 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  color: var(--text-strong);
+}
+
+.history-table td:first-child {
+  border-left: 1px solid rgba(255, 255, 255, 0.04);
+  border-top-left-radius: 0.75rem;
+  border-bottom-left-radius: 0.75rem;
+  font-weight: 500;
+}
+
+.history-table td:last-child {
+  border-right: 1px solid rgba(255, 255, 255, 0.04);
+  border-top-right-radius: 0.75rem;
+  border-bottom-right-radius: 0.75rem;
+  text-align: right;
+}
+
+.template-badge {
+  font-size: 0.72rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: inline-block;
+}
+
+.template-badge--creative {
+  background: rgba(200, 164, 93, 0.15);
+  color: #c8a45d;
+  border: 1px solid rgba(200, 164, 93, 0.3);
+}
+
+.template-badge--developer {
+  background: rgba(127, 155, 114, 0.15);
+  color: #7f9b72;
+  border: 1px solid rgba(127, 155, 114, 0.3);
+}
+
+.template-badge--systems {
+  background: rgba(157, 96, 66, 0.15);
+  color: #9d6042;
+  border: 1px solid rgba(157, 96, 66, 0.3);
+}
+
+.delete-record-btn {
+  background: transparent;
+  border: none;
+  color: #ff6b6b;
+  cursor: pointer;
+  padding: 0.35rem 0.6rem;
+  border-radius: 0.4rem;
+  font-size: 0.8rem;
+  transition: all 0.2s ease;
+}
+
+.delete-record-btn:hover {
+  background: rgba(255, 107, 107, 0.15);
+}
+
+.history-empty {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--text-muted);
+}
+
+.history-empty h4 {
+  font-family: 'Clash Display', sans-serif;
+  font-size: 1.15rem;
+  margin: 0 0 0.5rem;
+  color: var(--text-strong);
+}
+
+.history-error {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: #ff6b6b;
+}
+
+.history-error .builder-btn {
+  margin-top: 0.65rem;
+}
+
+.history-modal__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  border-top: 1px solid var(--panel-line);
+  padding-top: 1rem;
+  margin-top: 0.5rem;
+}
+
+.history-modal__footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.history-filename {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  overflow-wrap: anywhere;
+}

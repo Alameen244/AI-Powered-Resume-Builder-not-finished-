@@ -92,6 +92,7 @@ export async function getResumeHistory(limit = 50) {
   const url = `${API_BASE_URL}/api/resumes?limit=${limit}`
   const response = await fetch(url, {
     method: 'GET',
+    cache: 'no-store',
     headers: { Accept: 'application/json' },
   })
 

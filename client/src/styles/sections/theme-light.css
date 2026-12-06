@@ -1,0 +1,120 @@
+/* Theme Tokens & Light Mode Overrides */
+.eyebrow,
+.story-columns span {
+  color: var(--accent);
+}
+
+.hero-copy h1,
+.section-heading h2,
+.story-panel h2,
+.contact-section h2,
+.story-columns h3,
+.resume-card h3,
+.project-piece h3,
+.tech-orbit span {
+  color: var(--text-strong);
+  transition: color 900ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.hero-lede,
+.story-panel p,
+.project-piece p,
+.contact-section p,
+.story-columns p,
+.resume-card p,
+.resume-card small {
+  color: var(--text-muted);
+  transition: color 900ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.hero-aside span,
+.story-panel,
+.resume-card,
+.project-piece,
+.tech-orbit span,
+.coach-feed button {
+  border-color: var(--panel-line);
+  background: var(--panel-bg);
+  transition:
+    background 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.magnetic-button {
+  color: var(--button-fg) !important;
+  background: var(--button-bg) !important;
+}
+
+:root[data-theme="light"] .resume-card__inner {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.2),
+    rgba(36, 38, 32, 0.08)
+  );
+}
+
+:root[data-theme="light"] .product-visual__toolbar {
+  background: rgba(255, 255, 255, 0.44);
+}
+
+:root[data-theme="light"] .product-visual__panel div {
+  background: rgba(255, 255, 255, 0.58);
+}
+
+:root[data-theme="light"] .hero-lede {
+  text-shadow: 0 2px 16px rgba(228, 227, 220, 0.88);
+}
+
+:root[data-theme="light"] .hero-aside {
+  color: var(--text-muted);
+}
+
+:root[data-theme="light"] .hero-aside span {
+  color: var(--text-strong);
+  background: rgba(255, 255, 255, 0.3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42);
+}
+
+:root[data-theme='light'] .hero-aside span:hover,
+:root[data-theme='light'] .hero-aside span:focus-visible,
+:root[data-theme='light'] .tech-orbit span:hover,
+:root[data-theme='light'] .tech-orbit span:focus-visible {
+  color: #f8f4e9;
+  background: #1b2119;
+  border-color: rgba(176, 132, 42, 0.45);
+  box-shadow: 0 10px 24px rgba(17, 22, 16, 0.16);
+}
+
+:root[data-theme='light'] .heading-glass-text:hover,
+:root[data-theme='light'] .heading-glass-text:focus-visible {
+  text-shadow: 0 4px 20px rgba(176, 132, 42, 0.25);
+}
+
+:root[data-theme='light'] .story-panel:hover,
+:root[data-theme='light'] .resume-card:hover,
+:root[data-theme='light'] .project-piece:hover {
+  border-color: rgba(176, 132, 42, 0.44);
+  box-shadow:
+    0 22px 44px rgba(18, 22, 16, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+:root[data-theme='light'] .resume-card__specimen {
+  border-color: rgba(27, 33, 25, 0.14);
+  background: rgba(27, 33, 25, 0.04);
+}
+
+:root[data-theme='light'] .resume-card__specimen i {
+  background: rgba(27, 33, 25, 0.25);
+}
+
+:root[data-theme='light'] .contact-horizon span {
+  background: linear-gradient(90deg, var(--accent), rgba(27, 33, 25, 0.18) 55%, transparent);
+}
+
+:root[data-theme='light'] .magnetic-button:hover {
+  color: #fff8ea !important;
+}

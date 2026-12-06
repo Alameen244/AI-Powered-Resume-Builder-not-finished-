@@ -1,0 +1,117 @@
+/* History Responsive Stacking, Light Mode & Reduced Motion */
+@media (max-width: 599px) {
+  .history-modal__header {
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .history-disclaimer {
+    padding: 0.7rem 0.9rem;
+    margin-bottom: 0.85rem;
+    font-size: 0.78rem;
+  }
+
+  .history-empty {
+    padding: 1.5rem 0.75rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .history-table,
+  .history-table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .history-table thead {
+    display: none;
+  }
+
+  .history-table tr.history-row {
+    display: grid;
+    gap: 0.45rem;
+    padding: 0.9rem 1rem;
+    margin-bottom: 0.75rem;
+    border-radius: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .history-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.2rem 0;
+    border: 0;
+    text-align: right;
+  }
+
+  .history-table td:first-child,
+  .history-table td:last-child {
+    border: 0;
+    border-radius: 0;
+    text-align: right;
+  }
+
+  .history-table td::before {
+    content: attr(data-label);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-align: left;
+    flex-shrink: 0;
+  }
+
+  .history-modal__footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .history-modal__footer-actions {
+    width: 100%;
+  }
+
+  .history-modal__footer-actions .builder-btn {
+    flex: 1 1 auto;
+  }
+
+  .history-skeleton__row {
+    grid-template-columns: 1fr auto;
+    gap: 0.65rem;
+    padding: 0.85rem;
+  }
+
+  .history-skeleton__cell--meta,
+  .history-skeleton__cell--date {
+    width: 72px;
+    justify-self: start;
+  }
+}
+
+:root[data-theme='light'] .history-loader__doc {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.85), rgba(228, 227, 220, 0.6));
+}
+
+:root[data-theme='light'] .history-loader__doc i,
+:root[data-theme='light'] .history-skeleton__cell {
+  background: rgba(27, 33, 25, 0.14);
+}
+
+:root[data-theme='light'] .history-skeleton__row {
+  border-color: rgba(27, 33, 25, 0.1);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .history-loader__orbit,
+  .history-loader__doc,
+  .history-loader__beam,
+  .history-skeleton__row,
+  .history-skeleton__row::after,
+  .history-refresh-btn.is-spinning .history-refresh-btn__icon,
+  .history-table tr.history-row {
+    animation: none;
+  }
+}

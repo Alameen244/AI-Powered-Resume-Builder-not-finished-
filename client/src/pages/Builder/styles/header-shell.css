@@ -1,0 +1,225 @@
+/* Builder Page Shell, Floating Header, Buttons & Template Selector */
+.builder-shell {
+  min-height: 100dvh;
+  width: 100%;
+  position: relative;
+  z-index: 10;
+  padding: clamp(0.75rem, 2vw, 1.25rem) clamp(0.75rem, 3vw, 1.5rem) 5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Floating Top Navigation Header */
+.builder-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.85rem 1rem;
+  margin-bottom: 2rem;
+  padding: 0.85rem 1.5rem;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-line);
+  border-radius: 999px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  position: sticky;
+  top: 1rem;
+  z-index: 50;
+  box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.45);
+}
+
+.builder-header__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.builder-header__title {
+  font-family: 'Clash Display', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-strong);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.builder-header__badge {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(200, 164, 93, 0.14);
+  color: var(--accent);
+  border: 1px solid rgba(200, 164, 93, 0.28);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.builder-header__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.builder-mode-switch {
+  display: inline-flex;
+  gap: 0.3rem;
+  background: rgba(0, 0, 0, 0.25);
+  padding: 0.25rem;
+  border-radius: 999px;
+  max-width: 100%;
+}
+
+.builder-mode-btn {
+  padding: 0.45rem 0.95rem;
+  font-size: 0.8rem;
+}
+
+.left-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  min-width: 0;
+}
+
+.builder-btn {
+  font-family: 'Geist', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 0.55rem 1.25rem;
+  min-height: 40px;
+  border-radius: 999px;
+  cursor: pointer;
+  border: 1px solid var(--panel-line);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-strong);
+  transition: all 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.builder-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.builder-btn--primary {
+  background: var(--button-bg);
+  color: var(--button-fg);
+  font-weight: 600;
+  border-color: transparent;
+}
+
+.builder-btn--primary:hover {
+  background: #ffffff;
+  box-shadow: 0 4px 20px rgba(200, 164, 93, 0.35);
+  transform: translateY(-1px);
+}
+
+.builder-btn--ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.builder-btn--ghost:hover {
+  color: var(--text-strong);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Hero Intro */
+.builder-intro {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.builder-intro h1 {
+  font-family: 'Clash Display', sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+  letter-spacing: -0.01em;
+}
+
+.builder-intro p {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Template Selector Row */
+.template-bar {
+  margin-bottom: 2.5rem;
+}
+
+.template-bar__label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+  display: block;
+  text-align: center;
+}
+
+.template-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 1rem;
+}
+
+.template-choice {
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-line);
+  border-radius: 1.25rem;
+  padding: 1.25rem;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+}
+
+.template-choice:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.template-choice.is-selected {
+  border-color: var(--accent);
+  background: rgba(200, 164, 93, 0.08);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.template-choice__accent {
+  width: 24px;
+  height: 4px;
+  border-radius: 999px;
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+.template-choice h4 {
+  font-family: 'Clash Display', sans-serif;
+  font-size: 1.05rem;
+  margin: 0 0 0.25rem;
+  color: var(--text-strong);
+}
+
+.template-choice p {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.4;
+}
