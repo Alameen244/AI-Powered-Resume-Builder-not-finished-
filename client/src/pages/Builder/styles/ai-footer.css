@@ -3,8 +3,8 @@
   margin-top: 2rem;
   padding: clamp(1rem, 3vw, 1.75rem);
   border-radius: 1.25rem;
-  background: rgba(200, 164, 93, 0.06);
-  border: 1px solid rgba(200, 164, 93, 0.3);
+  background: rgba(200, 164, 93, 0.075);
+  border: 1px solid rgba(200, 164, 93, 0.34);
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -46,8 +46,13 @@
   margin-top: 1.75rem;
   padding: clamp(1rem, 2.5vw, 1.25rem) clamp(1rem, 3vw, 1.5rem);
   border-radius: 1rem;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid var(--panel-line);
+  background: rgba(244, 239, 230, 0.035);
+  border: 1px solid rgba(244, 239, 230, 0.14);
+}
+
+:root[data-theme='light'] .readiness-card {
+  background: rgba(255, 255, 255, 0.55);
+  border-color: var(--panel-line);
 }
 
 .readiness-card h4 {
@@ -75,11 +80,21 @@
   justify-content: space-between;
   align-items: center;
   margin-top: 2rem;
-  padding: 1.25rem 2rem;
-  background: var(--panel-bg);
-  border: 1px solid var(--panel-line);
+  padding: 1.15rem 1.85rem;
+  background: rgba(16, 19, 14, 0.9);
+  border: 1px solid rgba(200, 164, 93, 0.2);
   border-radius: 999px;
-  backdrop-filter: blur(20px);
+  backdrop-filter: blur(22px);
+  box-shadow: 0 16px 36px -14px rgba(0, 0, 0, 0.6);
+  transition:
+    background-color 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 360ms ease;
+}
+
+:root[data-theme='light'] .form-footer {
+  background: rgba(248, 247, 242, 0.9);
+  border-color: var(--panel-line);
+  box-shadow: 0 14px 32px -16px rgba(27, 33, 25, 0.16);
 }
 
 .form-footer__left,

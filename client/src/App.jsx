@@ -3,11 +3,13 @@ import Home from './pages/Home/Home.jsx'
 import BuilderPage from './pages/Builder/BuilderPage.jsx'
 import Preloader from './components/preloader/Prealoader.jsx'
 import { ViewContext } from './context/ViewContext.jsx'
+import { useThemeMode } from './hooks/useThemeMode.js'
 
 export default function App() {
   const isDirectBuilder = window.location.hash.startsWith('#builder')
   const [contentReady, setContentReady] = useState(isDirectBuilder)
   const [showPreloader, setShowPreloader] = useState(!isDirectBuilder)
+  const { mode, toggleMode } = useThemeMode()
 
   const getInitialView = () =>
     window.location.hash.startsWith('#builder') ? 'builder' : 'home'
@@ -52,10 +54,10 @@ export default function App() {
 
       {currentView === 'builder' ? (
         <div style={{ visibility: showPreloader ? 'hidden' : 'visible' }}>
-          <BuilderPage onNavigate={navigateTo} />
+          <BuilderPage onNavigate={navigateTo} mode={mode} onToggleMode={toggleMode} />
         </div>
       ) : (
-        <Home ready={contentReady} onNavigate={navigateTo} />
+        <Home ready={contentReady} onNavigate={navigateTo} mode={mode} onToggleMode={toggleMode} />
       )}
     </ViewContext.Provider>
   )

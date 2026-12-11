@@ -1,4 +1,4 @@
-/* Builder Page Shell, Floating Header, Buttons & Template Selector */
+/* Builder Page Shell, Floating Header, Theme Toggle, Buttons & Template Selector */
 .builder-shell {
   min-height: 100dvh;
   width: 100%;
@@ -9,29 +9,60 @@
   margin: 0 auto;
 }
 
+.builder-shell::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 68% 42% at 50% 0%, rgba(200, 164, 93, 0.1), transparent 72%),
+    radial-gradient(circle at 82% 28%, rgba(127, 155, 114, 0.06), transparent 46%);
+  transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[data-theme='light'] .builder-shell::before {
+  opacity: 0.45;
+}
+
 /* Floating Top Navigation Header */
 .builder-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 0.85rem 1rem;
+  gap: 0.65rem;
   margin-bottom: 2rem;
-  padding: 0.85rem 1.5rem;
-  background: var(--panel-bg);
-  border: 1px solid var(--panel-line);
+  padding: 0.72rem 1.05rem;
+  background: rgba(16, 19, 14, 0.9);
+  border: 1px solid rgba(200, 164, 93, 0.22);
   border-radius: 999px;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
   position: sticky;
   top: 1rem;
   z-index: 50;
-  box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.45);
+  box-shadow:
+    0 20px 44px -14px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition:
+    background-color 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 360ms ease,
+    box-shadow 420ms ease;
+}
+
+:root[data-theme='light'] .builder-header {
+  background: rgba(248, 247, 242, 0.92);
+  border-color: rgba(27, 33, 25, 0.16);
+  box-shadow:
+    0 18px 38px -14px rgba(27, 33, 25, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
 .builder-header__brand {
+  grid-area: brand;
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.55rem;
   min-width: 0;
 }
 
@@ -58,20 +89,45 @@
 }
 
 .builder-header__actions {
+  grid-area: actions;
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 0.6rem;
+  flex-wrap: nowrap;
+  gap: 0.45rem;
+  margin-left: auto;
   min-width: 0;
+}
+
+.builder-theme-toggle {
+  grid-area: toggle;
+  flex-shrink: 0;
+  border: 1px solid rgba(200, 164, 93, 0.28);
+}
+
+:root[data-theme='light'] .builder-header .builder-theme-toggle {
+  color: #f8f4e9;
+  background: #1b2119;
+  border-color: rgba(27, 33, 25, 0.24);
+}
+
+:root[data-theme='light'] .builder-header .builder-theme-toggle:hover {
+  background: #273024;
+  border-color: rgba(196, 148, 49, 0.55);
 }
 
 .builder-mode-switch {
   display: inline-flex;
   gap: 0.3rem;
-  background: rgba(0, 0, 0, 0.25);
+  background: rgba(244, 239, 230, 0.06);
+  border: 1px solid rgba(244, 239, 230, 0.1);
   padding: 0.25rem;
   border-radius: 999px;
   max-width: 100%;
+}
+
+:root[data-theme='light'] .builder-mode-switch {
+  background: rgba(27, 33, 25, 0.08);
+  border-color: rgba(27, 33, 25, 0.1);
 }
 
 .builder-mode-btn {
@@ -83,22 +139,22 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.5rem 1.25rem;
+  gap: 0.35rem 0.65rem;
   min-width: 0;
 }
 
 .builder-btn {
   font-family: 'Geist', sans-serif;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 500;
-  padding: 0.55rem 1.25rem;
+  padding: 0.48rem 0.92rem;
   min-height: 40px;
   border-radius: 999px;
   cursor: pointer;
-  border: 1px solid var(--panel-line);
-  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(244, 239, 230, 0.16);
+  background: rgba(244, 239, 230, 0.05);
   color: var(--text-strong);
-  transition: all 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+  transition: all 0.28s cubic-bezier(0.32, 0.72, 0, 1);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -107,8 +163,13 @@
   text-decoration: none;
 }
 
+:root[data-theme='light'] .builder-btn {
+  border-color: var(--panel-line);
+  background: rgba(255, 255, 255, 0.55);
+}
+
 .builder-btn:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(200, 164, 93, 0.12);
   border-color: var(--accent);
   transform: translateY(-1px);
 }
@@ -121,9 +182,20 @@
 }
 
 .builder-btn--primary:hover {
-  background: #ffffff;
-  box-shadow: 0 4px 20px rgba(200, 164, 93, 0.35);
+  background: #c8a45d;
+  color: #080806;
+  box-shadow: 0 6px 22px rgba(200, 164, 93, 0.35);
   transform: translateY(-1px);
+}
+
+:root[data-theme='light'] .builder-btn--primary {
+  background: #1b2119;
+  color: #f8f4e9;
+}
+
+:root[data-theme='light'] .builder-btn--primary:hover {
+  background: #c49431;
+  color: #fff8ea;
 }
 
 .builder-btn--ghost {
@@ -134,7 +206,11 @@
 
 .builder-btn--ghost:hover {
   color: var(--text-strong);
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(244, 239, 230, 0.08);
+}
+
+:root[data-theme='light'] .builder-btn--ghost:hover {
+  background: rgba(27, 33, 25, 0.08);
 }
 
 /* Hero Intro */
@@ -180,8 +256,8 @@
 }
 
 .template-choice {
-  background: var(--panel-bg);
-  border: 1px solid var(--panel-line);
+  background: linear-gradient(180deg, rgba(25, 29, 22, 0.92), rgba(16, 19, 14, 0.96));
+  border: 1px solid rgba(244, 239, 230, 0.14);
   border-radius: 1.25rem;
   padding: 1.25rem;
   cursor: pointer;
@@ -189,17 +265,30 @@
   text-align: left;
   position: relative;
   overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+:root[data-theme='light'] .template-choice {
+  background: var(--panel-bg);
+  border-color: var(--panel-line);
+  box-shadow: none;
 }
 
 .template-choice:hover {
-  border-color: var(--accent);
+  border-color: rgba(200, 164, 93, 0.65);
   transform: translateY(-2px);
 }
 
 .template-choice.is-selected {
   border-color: var(--accent);
-  background: rgba(200, 164, 93, 0.08);
-  box-shadow: 0 0 0 1px var(--accent);
+  background: linear-gradient(180deg, rgba(36, 33, 22, 0.96), rgba(20, 21, 16, 0.98));
+  box-shadow:
+    0 0 0 1px var(--accent),
+    0 16px 32px -18px rgba(200, 164, 93, 0.35);
+}
+
+:root[data-theme='light'] .template-choice.is-selected {
+  background: rgba(200, 164, 93, 0.1);
 }
 
 .template-choice__accent {

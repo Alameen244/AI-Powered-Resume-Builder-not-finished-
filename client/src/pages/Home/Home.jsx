@@ -10,19 +10,17 @@ import { useInitialHeroAnimation } from '../../hooks/useInitialHeroAnimation.js'
 import { useMagneticElements } from '../../hooks/useMagneticElements.js'
 import { useReducedMotion } from '../../hooks/useReducedMotion.js'
 import { useScrollAnimations } from '../../hooks/useScrollAnimations.js'
-import { useThemeMode } from '../../hooks/useThemeMode.js'
 import { MainLayout } from '../../layout/MainLayout.jsx'
 
-export default function Home({ ready }) {
+export default function Home({ ready, mode, onToggleMode }) {
   const reducedMotion = useReducedMotion()
-  const { mode, toggleMode } = useThemeMode()
   useLenisGsap(reducedMotion)
   useInitialHeroAnimation(reducedMotion, ready)
   useMagneticElements(reducedMotion, ready)
   useScrollAnimations(reducedMotion, ready)
 
   return (
-    <MainLayout mode={mode} onToggleMode={toggleMode} reducedMotion={reducedMotion}>
+    <MainLayout mode={mode} onToggleMode={onToggleMode} reducedMotion={reducedMotion}>
       <HeroSection />
       <NetworkStory />
       <ResumeExplorer />

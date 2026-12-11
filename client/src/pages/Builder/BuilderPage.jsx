@@ -8,7 +8,7 @@ import { BUILDER_TABS, useBuilderForm } from './hooks/useBuilderForm.js'
 import { BuilderSectionView } from './components/BuilderSectionView.jsx'
 import './builder.css'
 
-export default function BuilderPage({ onNavigate }) {
+export default function BuilderPage({ onNavigate, mode = 'dark', onToggleMode }) {
   const builder = useBuilderForm()
   const {
     formData,
@@ -39,6 +39,8 @@ export default function BuilderPage({ onNavigate }) {
     <Box className="builder-shell">
       <BuilderHeader
         viewMode={viewMode}
+        mode={mode}
+        onToggleMode={onToggleMode}
         onNavigateHome={() => onNavigate('home')}
         onChangeViewMode={switchViewMode}
         onOpenHistory={() => setShowHistory(true)}

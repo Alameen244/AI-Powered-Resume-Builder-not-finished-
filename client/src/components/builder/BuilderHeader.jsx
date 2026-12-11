@@ -2,12 +2,16 @@ import Box from '@mui/material/Box'
 
 export function BuilderHeader({
   viewMode,
+  mode = 'dark',
+  onToggleMode,
   onNavigateHome,
   onChangeViewMode,
   onOpenHistory,
   onFillSample,
   onReset,
 }) {
+  const modeLabel = mode === 'light' ? 'Light' : 'Dark'
+
   return (
     <Box component="header" className="builder-header">
       <Box className="builder-header__brand">
@@ -55,6 +59,18 @@ export function BuilderHeader({
           Reset
         </button>
       </Box>
+
+      {onToggleMode && (
+        <button
+          className="theme-toggle builder-theme-toggle"
+          type="button"
+          onClick={onToggleMode}
+          aria-label={`Current color theme: ${modeLabel}. Switch color theme`}
+        >
+          <span>{modeLabel}</span>
+          <i aria-hidden="true" />
+        </button>
+      )}
     </Box>
   )
 }
